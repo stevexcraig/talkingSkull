@@ -1,0 +1,41 @@
+#include <Servo.h> // Standard servo library
+
+Servo myservo;
+#define SERVO_PIN 16     //  Set to the controller pin for the servo
+
+int servo_pos = 0;
+int val1;               //  Floating value 1
+int val2;               //  Floating value 2
+int val3;               //  Floating value 3
+
+char smon[30];           //  Serial monitor buffer
+
+void setup() {
+  myservo.attach(SERVO_PIN);
+  Serial.begin(9600);
+}
+
+void loop() {
+  //  Set our initial servo position:
+  servo_pos = 0;
+  
+  //  Read our (floating) LED values
+  val1 = analogRead(26);
+  val2 = analogRead(27);
+  val3 = analogRead(28);
+
+  if(val1 > 641) servo_pos += 60;
+  if(val2 > 641) servo_pos += 60;
+  if(val3 > 641) servo_pos += 60;
+
+  //  Debugging:  Use the arduino IDE serial monitor to see these values
+  sprintf(smon, "A1:%4d A2:%4d A3:%4d Pos:%4d", val1, val2, val3, servo_pos);
+  Serial.println(smon);
+
+  //  Set the servo position:
+  // val1 = map(val1, 0, 1023, 0, 180);  
+  myservo.write(servo_pos); 
+  
+  //  Tiny delay:
+  delay(15);
+}
